@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>ABCD Estética · Bianca Cerqueira · Cílios, sobrancelhas e estética em Engenheiro Goulart</title>
+  <meta name="description" content="Extensão de cílios, sobrancelhas, unhas, estética facial e corporal com Bianca Cerqueira, em Engenheiro Goulart (SP). Preços, catálogo de cílios e Clube da Beleza. Agende pelo WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ABCD Estética · Bianca Cerqueira">
+  <meta property="og:description" content="Cílios, sobrancelhas, unhas e estética em Engenheiro Goulart. Veja os preços e agende pelo WhatsApp.">
+  <meta property="og:image" content="https://rodrigoalcidesdev.github.io/abcd-estetica/assets/compartilhar.jpg">
+  <meta name="theme-color" content="#fbf7f5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "ABCD Estética",
+    "description": "Extensão de cílios, sobrancelhas, unhas e estética facial e corporal com Bianca Cerqueira.",
+    "telephone": "+55 11 98969-3281",
+    "address": { "@type": "PostalAddress", "addressLocality": "São Paulo", "addressRegion": "SP", "streetAddress": "Engenheiro Goulart", "addressCountry": "BR" },
+    "priceRange": "R$ 10 – R$ 225",
+    "paymentAccepted": "Cartão, Pix, Dinheiro",
+    "sameAs": ["https://www.instagram.com/abcd_estetica", "https://www.tiktok.com/@abcd_estetica", "https://www.facebook.com/profile.php?id=61572615135714"]
+  }
+  </script>
+</head>
+<body>
+  <a class="pular" href="#cilios">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo-in">
+      <a class="marca" href="#inicio" aria-label="ABCD Estética, início">ABCD <span>Estética</span></a>
+      <nav class="menu" aria-label="Seções">
+        <a href="#cilios">Cílios</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#clube">Clube</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+      <a class="btn btn-p" data-zap="Olá, Bianca! Vim pelo site e quero agendar um horário.">Agendar</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- INÍCIO -->
+    <section class="hero" id="inicio">
+      <div class="hero-txt">
+        <p class="local" data-campo="bairro"></p>
+        <h1>Cílios, sobrancelhas e estética com a <span class="nome-hero" data-campo="profissional"></span></h1>
+        <p class="hero-p"><span data-campo="frase"></span> Agende pelo WhatsApp ou venha conhecer o espaço.</p>
+        <div class="acoes">
+          <a class="btn" data-zap="Olá, Bianca! Vim pelo site e quero agendar um horário.">Agendar pelo WhatsApp</a>
+          <a class="btn btn-linha" href="#servicos">Ver preços</a>
+        </div>
+        <ul class="fatos">
+          <li>Extensão de cílios a partir de <b>R$ 100</b></li>
+          <li>Design de sobrancelhas <b>R$ 35</b></li>
+          <li>Pagamento em <b data-lista="pagamento"></b></li>
+        </ul>
+      </div>
+      <figure class="hero-fotos">
+        <img src="assets/cilios/brasileiro.jpg" alt="Extensão de cílios volume brasileiro feita pela Bianca" width="600" height="600">
+        <img src="assets/cilios/fox.jpg" alt="Extensão de cílios modelo fox eyes feita pela Bianca" width="600" height="600">
+        <img src="assets/cilios/6d.jpg" alt="Extensão de cílios volume 6D feita pela Bianca" width="600" height="600">
+      </figure>
+    </section>
+
+    <!-- CÍLIOS -->
+    <section class="bloco" id="cilios" aria-labelledby="cilios-t">
+      <div class="cab">
+        <h2 id="cilios-t">Extensão de cílios</h2>
+        <p>Do clássico, leve e natural, ao 6D, para quem ama volume. Escolha o seu olhar: tudo é ajustado ao formato dos seus olhos.</p>
+      </div>
+      <div class="abas" role="tablist" aria-label="Tipos de extensão">
+        <button type="button" role="tab" id="aba-volumes" aria-controls="lista-volumes" aria-selected="true">Volumes <small>8</small></button>
+        <button type="button" role="tab" id="aba-modelos" aria-controls="lista-modelos" aria-selected="false">Modelos <small>4</small></button>
+      </div>
+      <div class="cards" id="lista-volumes" role="tabpanel" aria-labelledby="aba-volumes"></div>
+      <div class="cards" id="lista-modelos" role="tabpanel" aria-labelledby="aba-modelos" hidden></div>
+
+      <div class="info-cilios">
+        <div class="painel-info">
+          <h3>Manutenção, remoção e pacote</h3>
+          <ul id="regras-cilios" class="lista"></ul>
+        </div>
+        <div class="painel-info">
+          <h3>Antes de vir</h3>
+          <ol id="antes-cilios" class="lista numerada"></ol>
+        </div>
+        <div class="painel-info">
+          <h3>Depois da aplicação</h3>
+          <ul id="depois-cilios" class="lista"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="bloco bloco-claro" id="servicos" aria-labelledby="servicos-t">
+      <div class="cab">
+        <h2 id="servicos-t">Tabela de serviços</h2>
+        <p>Sobrancelhas, unhas, estética facial e corporal e epilação, com a mesma atenção aos detalhes.</p>
+      </div>
+      <nav class="atalhos" id="atalhos-servicos" aria-label="Categorias de serviço"></nav>
+      <div class="tabela" id="tabela-servicos"></div>
+      <p class="nota" data-campo="pacotes"></p>
+    </section>
+
+    <!-- CLUBE -->
+    <section class="bloco" id="clube" aria-labelledby="clube-t">
+      <div class="cab">
+        <h2 id="clube-t">Clube da Beleza</h2>
+        <p>Planos mensais com os cuidados que você mais usa, por um valor fechado. Fica mais em conta do que pagar cada serviço avulso.</p>
+      </div>
+      <div class="planos" id="lista-planos"></div>
+      <details class="regras-clube">
+        <summary>Regras do clube</summary>
+        <ul id="regras-clube" class="lista"></ul>
+      </details>
+    </section>
+
+    <!-- DEPOIMENTOS (aparece só com depoimentos reais no config.js) -->
+    <section class="bloco bloco-claro" id="depoimentos" hidden aria-labelledby="dep-t">
+      <div class="cab"><h2 id="dep-t">Quem já veio</h2></div>
+      <div id="lista-depoimentos" class="dep-lista"></div>
+    </section>
+
+    <!-- SOBRE E DÚVIDAS -->
+    <section class="bloco bloco-claro" id="sobre" aria-labelledby="como-t">
+      <div class="sobre">
+        <img class="sobre-foto" src="assets/bianca.jpg" alt="Bianca Cerqueira" width="297" height="297" loading="lazy">
+        <div>
+          <h2 id="como-t">Bianca Cerqueira</h2>
+          <p class="sobre-nome" data-campo="especialidades"></p>
+          <p>Cílios, sobrancelhas, unhas e estética facial e corporal em Engenheiro Goulart. Você pode agendar o seu horário pelo WhatsApp ou passar no espaço para conhecer.</p>
+          <dl class="dados">
+            <div><dt>Onde</dt><dd data-campo="bairro"></dd></div>
+            <div><dt>Atendimento</dt><dd>Com horário marcado pelo WhatsApp <a data-zap="Olá, Bianca!" data-campo="whatsappVisivel"></a> ou na hora, direto no espaço</dd></div>
+            <div><dt>Pagamento</dt><dd data-lista="pagamento"></dd></div>
+          </dl>
+          <p class="redes">
+            <a data-link="instagram" target="_blank" rel="noopener">Instagram</a>
+            <a data-link="tiktok" target="_blank" rel="noopener">TikTok</a>
+            <a data-link="facebook" target="_blank" rel="noopener">Facebook</a>
+          </p>
+        </div>
+      </div>
+
+      <h3 class="faq-t">Dúvidas frequentes</h3>
+      <div id="lista-duvidas" class="faq"></div>
+    </section>
+
+    <!-- FINAL -->
+    <section class="final">
+      <h2>Vamos marcar o seu horário?</h2>
+      <p>Mande uma mensagem com o serviço e o melhor dia para você, ou venha conhecer o espaço.</p>
+      <a class="btn btn-claro" data-zap="Olá, Bianca! Vim pelo site e quero agendar um horário.">Chamar no WhatsApp</a>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="marca marca-rodape">ABCD <span>Estética</span></p>
+    <p><span data-campo="profissional"></span> · <span data-campo="bairro"></span></p>
+    <p><a data-zap="Olá, Bianca!" data-campo="whatsappVisivel"></a> · <a data-link="instagram" data-campo="instagramUser" target="_blank" rel="noopener"></a></p>
+  </footer>
+
+  <a class="zap-flutuante" data-zap="Olá, Bianca! Vim pelo site e quero agendar um horário." aria-label="Chamar no WhatsApp">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4a3.7 3.7 0 0 0-1.1 2.7c0 1.6 1.2 3.1 1.3 3.3s2.3 3.5 5.5 4.9c2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>
+  </a>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
