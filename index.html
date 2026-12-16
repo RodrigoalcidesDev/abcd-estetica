@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ABCD Estética · Bianca Cerqueira · Cílios, sobrancelhas e estética em Engenheiro Goulart</title>
   <meta name="description" content="Extensão de cílios, sobrancelhas, unhas, estética facial e corporal com Bianca Cerqueira, em Engenheiro Goulart (SP). Preços, catálogo de cílios e Clube da Beleza. Agende pelo WhatsApp.">
   <meta property="og:type" content="website">
@@ -31,18 +31,18 @@
   </script>
 </head>
 <body>
-  <a class="pular" href="#cilios">Pular para o conteúdo</a>
+  <a class="pular" href="#clube">Pular para o conteúdo</a>
 
   <header class="topo">
     <div class="topo-in">
-      <a class="marca" href="#inicio" aria-label="ABCD Estética, início">ABCD <span>Estética</span></a>
+      <a class="marca" href="#inicio" aria-label="ABCD Estética, início"><span class="marca-abcd">abcd</span> <span class="marca-estetica">Estética</span></a>
       <nav class="menu" aria-label="Seções">
-        <a href="#cilios">Cílios</a>
-        <a href="#servicos">Serviços</a>
         <a href="#clube">Clube</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#cilios">Cílios</a>
         <a href="#sobre">Sobre</a>
       </nav>
-      <a class="btn btn-p" data-zap="Olá, Bianca! Vim pelo site e quero agendar um horário.">Agendar</a>
+      <a class="btn btn-p" data-agendar data-zap="Olá, Bianca! Vim pelo site e quero agendar um horário.">Agendar</a>
     </div>
   </header>
 
@@ -54,7 +54,7 @@
         <h1>Cílios, sobrancelhas e estética com a <span class="nome-hero" data-campo="profissional"></span></h1>
         <p class="hero-p"><span data-campo="frase"></span> Agende pelo WhatsApp ou venha conhecer o espaço.</p>
         <div class="acoes">
-          <a class="btn" data-zap="Olá, Bianca! Vim pelo site e quero agendar um horário.">Agendar pelo WhatsApp</a>
+          <a class="btn" data-agendar="Agendar horário" data-zap="Olá, Bianca! Vim pelo site e quero agendar um horário.">Agendar pelo WhatsApp</a>
           <a class="btn btn-linha" href="#servicos">Ver preços</a>
         </div>
         <ul class="fatos">
@@ -68,6 +68,30 @@
         <img src="assets/cilios/fox.jpg" alt="Extensão de cílios modelo fox eyes feita pela Bianca" width="600" height="600">
         <img src="assets/cilios/6d.jpg" alt="Extensão de cílios volume 6D feita pela Bianca" width="600" height="600">
       </figure>
+    </section>
+
+    <!-- CLUBE -->
+    <section class="bloco" id="clube" aria-labelledby="clube-t">
+      <div class="cab">
+        <h2 id="clube-t">Clube da Beleza</h2>
+        <p>Planos mensais com os cuidados que você mais usa, por um valor fechado. Fica mais em conta do que pagar cada serviço avulso.</p>
+      </div>
+      <div class="planos" id="lista-planos"></div>
+      <details class="regras-clube">
+        <summary>Regras do clube</summary>
+        <ul id="regras-clube" class="lista"></ul>
+      </details>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="bloco bloco-claro" id="servicos" aria-labelledby="servicos-t">
+      <div class="cab">
+        <h2 id="servicos-t">Tabela de serviços</h2>
+        <p>Sobrancelhas, unhas, estética facial e corporal e epilação, com a mesma atenção aos detalhes.</p>
+      </div>
+      <nav class="atalhos" id="atalhos-servicos" aria-label="Categorias de serviço"></nav>
+      <div class="tabela" id="tabela-servicos"></div>
+      <p class="nota" data-campo="pacotes"></p>
     </section>
 
     <!-- CÍLIOS -->
@@ -97,30 +121,6 @@
           <ul id="depois-cilios" class="lista"></ul>
         </div>
       </div>
-    </section>
-
-    <!-- SERVIÇOS -->
-    <section class="bloco bloco-claro" id="servicos" aria-labelledby="servicos-t">
-      <div class="cab">
-        <h2 id="servicos-t">Tabela de serviços</h2>
-        <p>Sobrancelhas, unhas, estética facial e corporal e epilação, com a mesma atenção aos detalhes.</p>
-      </div>
-      <nav class="atalhos" id="atalhos-servicos" aria-label="Categorias de serviço"></nav>
-      <div class="tabela" id="tabela-servicos"></div>
-      <p class="nota" data-campo="pacotes"></p>
-    </section>
-
-    <!-- CLUBE -->
-    <section class="bloco" id="clube" aria-labelledby="clube-t">
-      <div class="cab">
-        <h2 id="clube-t">Clube da Beleza</h2>
-        <p>Planos mensais com os cuidados que você mais usa, por um valor fechado. Fica mais em conta do que pagar cada serviço avulso.</p>
-      </div>
-      <div class="planos" id="lista-planos"></div>
-      <details class="regras-clube">
-        <summary>Regras do clube</summary>
-        <ul id="regras-clube" class="lista"></ul>
-      </details>
     </section>
 
     <!-- DEPOIMENTOS (aparece só com depoimentos reais no config.js) -->
@@ -163,7 +163,7 @@
   </main>
 
   <footer class="rodape">
-    <p class="marca marca-rodape">ABCD <span>Estética</span></p>
+    <p class="marca marca-rodape"><span class="marca-abcd">abcd</span> <span class="marca-estetica">Estética</span></p>
     <p><span data-campo="profissional"></span> · <span data-campo="bairro"></span></p>
     <p><a data-zap="Olá, Bianca!" data-campo="whatsappVisivel"></a> · <a data-link="instagram" data-campo="instagramUser" target="_blank" rel="noopener"></a></p>
   </footer>
@@ -174,5 +174,6 @@
 
   <script src="config.js"></script>
   <script src="app.js"></script>
+  <script src="agenda.js"></script>
 </body>
 </html>

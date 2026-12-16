@@ -81,6 +81,7 @@
     const a = el("a", "agendar", "Agendar este →");
     const nome = tipo === "modelos" ? `o modelo ${c.nome}` : (c.nome.startsWith("Volume") ? "o v" + c.nome.slice(1) : `o volume ${c.nome}`);
     linkZap(a, `Olá, Bianca! Vi no site e quero fazer extensão de cílios: ${nome} (${reais(c.preco)}). Quais horários você tem?`);
+    a.dataset.servico = "Cílios · " + c.nome;
     corpo.appendChild(a);
 
     art.appendChild(corpo);
@@ -135,6 +136,7 @@
         linha.append(el("span", "item-nome", s.nome), el("span", "preco", reais(s.preco)));
         a.append(linha, el("span", "item-desc", s.desc));
         linkZap(a, `Olá, Bianca! Vi no site e quero agendar: ${s.nome} (${g.grupo.toLowerCase()}, ${reais(s.preco)}). Quais horários você tem?`);
+        a.dataset.servico = g.grupo + " · " + s.nome;
         li.appendChild(a);
         ul.appendChild(li);
       }

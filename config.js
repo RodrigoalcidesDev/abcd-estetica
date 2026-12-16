@@ -18,6 +18,13 @@ window.STUDIO = {
   facebook: "https://www.facebook.com/profile.php?id=61572615135714",
   pagamento: ["Cartão", "Pix", "Dinheiro"],
 
+  // AGENDA ONLINE (Nexa). Preenchido: o "Agendar" mostra os horários livres da agenda da
+  // Bianca e a cliente pede o horário ali mesmo. Se a agenda não responder, ou o serviço
+  // não estiver cadastrado no Nexa, o botão continua abrindo o WhatsApp.
+  // No Nexa o serviço precisa ter o nome "Grupo · Item", ex.: "Cílios · Clássico",
+  // "Sobrancelhas · Design". Para desligar, troque por: agendaOnline: null,
+  agendaOnline: null, _agendaOnlineLocal: { api: "http://localhost:5080/api", endereco: "abcd-estetica" },
+
   // ------------------------------------------------------------------
   // CÍLIOS (Catálogo de cílios)
   // intensidade: de 1 a 5, como as bolinhas do catálogo (aceita meio: 2.5)

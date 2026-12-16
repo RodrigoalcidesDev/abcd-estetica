@@ -38,7 +38,8 @@ p { margin: 0 0 1em; }
 .topo { position: sticky; top: 0; z-index: 20; background: rgba(251, 247, 245, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linha); }
 .topo-in { max-width: var(--largura); margin: 0 auto; display: flex; align-items: center; gap: 2rem; padding: .7rem 1.25rem; }
 .marca { font-weight: 500; letter-spacing: .18em; text-decoration: none; white-space: nowrap; font-size: .95rem; }
-.marca span { font-family: "Great Vibes", cursive; letter-spacing: 0; font-size: 1.7em; color: var(--rosa); margin-left: .1em; }
+.marca-abcd { font-family: "Great Vibes", cursive; letter-spacing: 0; font-size: 1.9em; font-weight: 400; color: var(--rosa); line-height: 1; }
+.marca-estetica { color: var(--tinta); margin-left: .3em; text-transform: uppercase; font-size: .82em; }
 .menu { margin-left: auto; display: flex; gap: 1.6rem; }
 .menu a { text-decoration: none; font-size: .95rem; color: var(--suave); }
 .menu a:hover { color: var(--tinta); }
@@ -189,3 +190,82 @@ p { margin: 0 0 1em; }
   .dados div { grid-template-columns: 1fr; gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- agenda online (celular primeiro) ---------- */
+html.agenda-aberta { overflow: hidden; }
+.agenda { padding: 0; border: 0; margin: 0; width: 100%; max-width: 100%; height: 100%; max-height: 100%; background: var(--branco); color: var(--tinta); }
+.agenda[open] { display: flex; flex-direction: column; }
+.agenda::backdrop { background: rgba(45, 34, 38, .5); }
+.agenda-topo { display: flex; align-items: center; gap: .5rem; padding: .6rem .6rem .6rem .4rem; border-bottom: 1px solid var(--linha); }
+.agenda-topo-meio { flex: 1; min-width: 0; text-align: center; }
+.agenda-topo h2 { font-family: "Jost", system-ui, sans-serif; font-size: 1.05rem; font-weight: 500; margin: 0; letter-spacing: 0; }
+.agenda-passo { margin: 0; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); }
+.agenda-icone, .agenda-icone-vazio { width: 44px; height: 44px; flex: none; }
+.agenda-icone { background: none; border: 0; border-radius: 50%; font-size: 1.9rem; line-height: 1; color: var(--tinta); cursor: pointer; }
+.agenda-icone:hover { background: var(--papel); }
+.agenda-corpo { flex: 1; overflow-y: auto; padding: 1rem 1.1rem 1.5rem; overscroll-behavior: contain; }
+.agenda-rodape { padding: .75rem 1.1rem calc(.75rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); background: var(--branco); display: grid; gap: .5rem; justify-items: center; }
+.agenda-seguir { width: 100%; text-align: center; font: inherit; font-weight: 500; padding: .95em 1em; }
+.agenda-seguir:disabled { background: var(--linha); border-color: var(--linha); color: var(--suave); cursor: default; }
+.agenda-zap { color: var(--suave); font-size: .95rem; padding: .4rem; }
+
+/* passo 1 */
+.agenda-abas { display: flex; gap: .5rem; overflow-x: auto; margin: 0 -1.1rem 1rem; padding: 0 1.1rem .2rem; scrollbar-width: none; }
+.agenda-abas::-webkit-scrollbar { display: none; }
+.agenda-aba { flex: none; font: inherit; font-size: .95rem; background: var(--branco); color: var(--tinta); border: 1px solid var(--linha); border-radius: 999px; padding: .5rem 1rem; cursor: pointer; }
+.agenda-aba[aria-selected="true"] { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.agenda-servicos { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.agenda-servico { width: 100%; text-align: left; font: inherit; color: inherit; background: var(--branco); border: 1px solid var(--linha); border-radius: 8px; padding: .85rem 1rem; cursor: pointer; display: grid; gap: .15rem; }
+.agenda-servico:hover, .agenda-servico[aria-current="true"] { border-color: var(--rosa-escuro); }
+.agenda-servico-linha { display: flex; justify-content: space-between; gap: 1rem; }
+.agenda-servico-nome { font-weight: 500; }
+.agenda-servico-preco { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.agenda-servico-tempo { color: var(--suave); font-size: .9rem; }
+
+/* passo 2 */
+.agenda-resumo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--papel); border-radius: 8px; padding: .7rem .9rem; margin-bottom: 1.1rem; }
+.agenda-resumo p { margin: 0; }
+.agenda-resumo-nome { font-weight: 500; }
+.agenda-resumo-info { color: var(--suave); font-size: .9rem; }
+.agenda-trocar { font: inherit; font-size: .9rem; background: none; border: 0; color: var(--rosa-escuro); text-decoration: underline; cursor: pointer; padding: .5rem; }
+.agenda-rotulo { font-family: "Jost", system-ui, sans-serif; font-size: 1rem; font-weight: 500; margin: 0 0 .6rem; }
+.agenda-dias { display: flex; gap: .5rem; overflow-x: auto; margin: 0 -1.1rem 1.25rem; padding: 0 1.1rem .3rem; scroll-snap-type: x proximity; scrollbar-width: none; }
+.agenda-dias::-webkit-scrollbar { display: none; }
+.agenda-dia { flex: none; width: 4.1rem; scroll-snap-align: start; font: inherit; color: var(--tinta); background: var(--branco); border: 1px solid var(--linha); border-radius: 10px; padding: .5rem 0; cursor: pointer; display: grid; justify-items: center; line-height: 1.25; }
+.agenda-dia-semana, .agenda-dia-mes { font-size: .78rem; color: var(--suave); text-transform: capitalize; }
+.agenda-dia-num { font-size: 1.35rem; font-weight: 500; }
+.agenda-dia[aria-pressed="true"] { background: var(--rosa-escuro); border-color: var(--rosa-escuro); color: #fff; }
+.agenda-dia[aria-pressed="true"] span { color: #fff; }
+.agenda-periodo { margin: .4rem 0 .5rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); }
+.agenda-horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: .5rem; margin-bottom: 1rem; }
+.agenda-hora { font: inherit; color: var(--tinta); background: var(--branco); border: 1px solid var(--linha); border-radius: 8px; padding: .6rem .3rem; min-height: 56px; cursor: pointer; display: grid; justify-items: center; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.agenda-hora-inicio { font-size: 1.1rem; font-weight: 500; }
+.agenda-hora-fim { font-size: .8rem; color: var(--suave); }
+.agenda-hora:hover, .agenda-dia:hover { border-color: var(--rosa); }
+.agenda-hora[aria-pressed="true"] { background: var(--rosa-escuro); border-color: var(--rosa-escuro); color: #fff; }
+.agenda-hora[aria-pressed="true"] .agenda-hora-fim { color: #fff; }
+.agenda-msg { color: var(--suave); }
+.agenda-aviso { margin: 0 0 1rem; color: var(--rosa-escuro); font-weight: 500; }
+.agenda-aviso:empty { display: none; }
+
+/* passo 3 */
+.agenda-confirma { margin: 0 0 1.25rem; background: var(--papel); border-radius: 8px; padding: .4rem .9rem; }
+.agenda-confirma div { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; border-bottom: 1px solid var(--linha); }
+.agenda-confirma div:last-child { border-bottom: 0; }
+.agenda-confirma dt { color: var(--suave); }
+.agenda-confirma dd { margin: 0; text-align: right; font-weight: 500; }
+.agenda-form { display: grid; gap: .9rem; }
+.agenda-campo { display: grid; gap: .3rem; }
+.agenda-campo label { font-size: .95rem; }
+.agenda-campo input, .agenda-campo textarea { font: inherit; font-size: 16px; border: 1px solid var(--linha); border-radius: 8px; padding: .8rem .9rem; background: var(--branco); color: var(--tinta); width: 100%; }
+.agenda-campo input:focus, .agenda-campo textarea:focus { outline: 2px solid var(--rosa-escuro); outline-offset: 0; border-color: transparent; }
+
+/* passo 4 */
+.agenda-check { width: 56px; height: 56px; border-radius: 50%; background: var(--rosa-fundo); color: var(--rosa-escuro); display: grid; place-items: center; font-size: 1.6rem; margin-top: 1.5rem; }
+.agenda-feito-titulo { margin: 1rem 0 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.9rem; font-weight: 600; line-height: 1.15; }
+.agenda-feito-hora { font-size: 1.25rem; font-weight: 500; margin: .2rem 0 .6rem; font-variant-numeric: tabular-nums; }
+.agenda-feito-servico { color: var(--suave); }
+
+@media (min-width: 640px) {
+  .agenda { width: min(560px, calc(100% - 3rem)); height: min(760px, calc(100% - 3rem)); margin: auto; border-radius: 12px; }
+}
